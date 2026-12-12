@@ -149,7 +149,8 @@ $('footerAddress').textContent=site.address||'';$('waLink').href=site.whatsapp||
 document.body.dataset.theme=site.theme==='luxury'?'':(site.theme||'');
 }
 function renderServices(){
-$('serviceGrid').innerHTML=services.filter(s=>s.active!==false).map(s=>`<article class="service-card" onclick="openService('${esc(s.id)}')"><div class="service-icon">${esc(s.icon)}</div><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><div class="service-bottom"><span>${Number(s.price)>0?'از '+Number(s.price).toLocaleString('fa-IR')+' تومان':'مشاهده جزئیات و تعرفه'}</span><span>←</span></div></article>`).join('');
+const pages={photo:'photography.html',video:'filming.html',commercial:'advertising.html',teaser:'video-editing.html',social:'advertising.html',edit:'video-editing.html'};
+$('serviceGrid').innerHTML=services.filter(s=>s.active!==false).map(s=>{const page=pages[s.id];return `<article class="service-card" onclick="${page?("location.href='"+page+"'"):("openService('"+esc(s.id)+"')")}"><div class="service-icon">${esc(s.icon)}</div><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><div class="service-bottom"><span>${Number(s.price)>0?'از '+Number(s.price).toLocaleString('fa-IR')+' تومان':'مشاهده جزئیات و تعرفه'}</span><span>←</span></div></article>`}).join('');
 }
 function renderWorks(){
 const shown=works.slice(0,6);
